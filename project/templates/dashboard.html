@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>HR Operations Dashboard</h1>
+    <p>Track your workforce performance with live attendance and project insights.</p>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <h3>Total Employees</h3>
+        <p>{{ total_employees }}</p>
+    </article>
+    <article class="stat-card">
+        <h3>Total Projects</h3>
+        <p>{{ total_projects }}</p>
+    </article>
+    <article class="stat-card">
+        <h3>Attendance Records</h3>
+        <p>{{ attendance_today }}</p>
+    </article>
+</section>
+
+<section class="chart-grid">
+    <div class="chart-card"><canvas id="deptChart"></canvas></div>
+    <div class="chart-card"><canvas id="attendanceChart"></canvas></div>
+    <div class="chart-card"><canvas id="projectChart"></canvas></div>
+    <div class="chart-card"><canvas id="salaryChart"></canvas></div>
+    <div class="chart-card wide"><canvas id="monthlyChart"></canvas></div>
+</section>
+
+<script>
+new Chart(document.getElementById('deptChart'), {
+    type: 'bar',
+    data: { labels: {{ dept_labels|safe }}, datasets: [{ label: 'Employees by Department', data: {{ dept_counts|safe }}, backgroundColor: '#0f766e' }] }
+});
+
+new Chart(document.getElementById('attendanceChart'), {
+    type: 'doughnut',
+    data: { labels: {{ attendance_labels|safe }}, datasets: [{ data: {{ attendance_counts|safe }}, backgroundColor: ['#16a34a', '#dc2626', '#ca8a04'] }] }
+});
+
+new Chart(document.getElementById('projectChart'), {
+    type: 'pie',
+    data: { labels: {{ project_labels|safe }}, datasets: [{ data: {{ project_counts|safe }}, backgroundColor: ['#0369a1', '#0891b2', '#0284c7'] }] }
+});
+
+new Chart(document.getElementById('salaryChart'), {
+    type: 'line',
+    data: { labels: {{ salary_labels|safe }}, datasets: [{ label: 'Average Salary', data: {{ salary_values|safe }}, borderColor: '#ea580c', backgroundColor: '#fed7aa', tension: 0.3 }] }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: { labels: {{ monthly_labels|safe }}, datasets: [{ label: 'Attendance Activity by Month', data: {{ monthly_counts|safe }}, borderColor: '#4338ca', backgroundColor: '#c7d2fe', fill: true, tension: 0.3 }] }
+});
+</script>
+{% endblock %}

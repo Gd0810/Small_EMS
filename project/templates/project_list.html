@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Projects</h1>
+    <a class="btn" href="/projects/add/">+ Add Project</a>
+</div>
+
+<table>
+    <tr>
+        <th>Project</th>
+        <th>Assigned To</th>
+        <th>Deadline</th>
+        <th>Status</th>
+    </tr>
+    {% for project in projects %}
+    <tr>
+        <td>{{ project.name }}</td>
+        <td>{{ project.employee.name }}</td>
+        <td>{{ project.deadline }}</td>
+        <td>{{ project.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Attendance</h1>
+    <a class="btn" href="/attendance/mark/">+ Mark Attendance</a>
+</div>
+
+<table>
+    <tr>
+        <th>Employee</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+    </tr>
+    {% for rec in records %}
+    <tr>
+        <td>{{ rec.employee.name }}</td>
+        <td>{{ rec.date }}</td>
+        <td>{{ rec.status }}</td>
+        <td>{{ rec.check_in|default:'-' }}</td>
+        <td>{{ rec.check_out|default:'-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
